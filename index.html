@@ -1,1 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مغامرة المقارنة والتصنيف</title>
+<meta name="claude:search" content="لعبة تعليمية عربية للأطفال في الصف الأول الابتدائي عن المقارنة والتصنيف. عشرون سؤالا بالصور والأشكال مع قراءة صوتية مشكولة ونجوم وتشجيع. تشبه ألعاب رياض الأطفال التفاعلية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#DFF4FF;--bg2:#FFF3C9;--card:#fff;--ink:#2B2350;--line:#D9D2F5;--grape:#7B4DFF;--sun:#FFC93C;--mint:#1FAF6B;--coral:#F2555A;--sky:#2F8CFF;--tint:#F1EEFF;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#171335;--bg2:#2A1F4D;--card:#2D2756;--ink:#F5F1FF;--line:#4B4390;--tint:#382F6B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#171335;--bg2:#2A1F4D;--card:#2D2756;--ink:#F5F1FF;--line:#4B4390;--tint:#382F6B;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;color:var(--ink);background:var(--bg1) linear-gradient(160deg,var(--bg1),var(--bg2)) fixed}
+[hidden]{display:none!important}
+#app{max-width:760px;margin:0 auto;padding:14px}
+button{font-family:inherit}
+:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pill{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:800;white-space:nowrap}
+.track{flex:1;height:18px;background:var(--card);border:3px solid var(--line);border-radius:999px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--sun),#FF8A3D);transition:width .4s}
+.icon{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--card);font-size:1.4rem;cursor:pointer}
+.card{background:var(--card);border:4px solid var(--line);border-radius:28px;padding:18px;box-shadow:0 8px 0 var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{background:var(--grape);color:#fff;border-radius:999px;padding:2px 14px;font-weight:800}
+.say{border:3px solid var(--sky);background:transparent;color:var(--sky);border-radius:999px;padding:4px 14px;font-weight:800;font-size:1.05rem;cursor:pointer}
+.vis{margin:14px 0;min-height:100px;padding:12px;background:var(--tint);border-radius:20px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;font-size:3.2rem;line-height:1.2}
+.grp{display:inline-flex;gap:4px;padding:8px 12px;background:var(--card);border:3px solid var(--line);border-radius:18px}
+#qt{font-size:clamp(1.5rem,6vw,2.3rem);font-weight:800;line-height:1.8;margin:6px 0 4px}
+.k{color:#fff;border-radius:12px;padding:0 .3em}
+.k.more{background:#1FAF6B}.k.less{background:#F2555A}.k.eq{background:#2F8CFF}.k.diff{background:#D97300}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:14px}
+.opt{min-height:104px;font-size:3rem;font-weight:800;color:var(--ink);background:var(--card);border:4px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px;line-height:1.2}
+.opt.txt{font-size:1.8rem}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.opt.good{border-color:var(--mint);background:#D9F8E8;box-shadow:0 6px 0 var(--mint);color:#0E5A38}
+.opt.bad{border-color:var(--coral);opacity:.45}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:12px 16px;border-radius:18px;font-size:1.35rem;font-weight:700;line-height:1.8}
+.fb.good{background:#D9F8E8;color:#0E5A38}.fb.bad{background:#FFE9C7;color:#7A4300}
+.big{font-size:1.8rem;font-weight:900;padding:14px 34px;border:0;border-radius:24px;background:var(--grape);color:#fff;box-shadow:0 8px 0 #4C2BC4;cursor:pointer;margin-top:18px}
+.big:active{transform:translateY(5px);box-shadow:0 3px 0 #4C2BC4}
+.center{text-align:center}
+#next{display:block;margin:18px auto 0}
+.hero{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:16px 0 4px}
+h1{font-size:clamp(2.4rem,11vw,4rem);line-height:1.35;margin:10px 0;font-weight:900}
+.kw{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:1.8rem;font-weight:900;margin-top:14px}
+.trophy{font-size:5rem}
+.stars{font-size:3rem;letter-spacing:.2em}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+#fx span{position:absolute;top:-3rem;animation:fall 2.2s linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#fx{display:none}#bar{transition:none}}
+</style>
+</head>
+<body>
+<main id="app">
+  <section id="s0" class="card center">
+    <div class="hero" id="hero"></div>
+    <h1>مغامرة المقارنة والتصنيف</h1>
+    <div class="kw" id="kw"></div>
+    <button type="button" id="go" class="big">ابدأ اللعب 🚀</button>
+  </section>
 
+  <section id="s1" hidden>
+    <div class="hud">
+      <span class="pill" id="st">⭐ 0</span>
+      <span class="pill" id="sc">🏅 0</span>
+      <div class="track" aria-hidden="true"><div id="bar"></div></div>
+      <span class="pill" id="cnt">1 / 20</span>
+      <button type="button" id="mute" class="icon" aria-label="كتم الصوت">🔊</button>
+    </div>
+    <div class="card">
+      <div class="top">
+        <span class="chip" id="lesson"></span>
+        <button type="button" id="again" class="say">أعد القراءة 🔊</button>
+      </div>
+      <div class="vis" id="vis"></div>
+      <div id="qt"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="hint" hidden aria-live="polite"></div>
+      <button type="button" id="next" class="big" hidden>التالي ⬅️</button>
+    </div>
+  </section>
+
+  <section id="s2" class="card center" hidden>
+    <div class="trophy">🏆</div>
+    <h1>أحسنت يا بطل!</h1>
+    <div class="stars" id="rate"></div>
+    <p style="font-size:1.6rem;font-weight:800" id="final"></p>
+    <button type="button" id="replay" class="big">العب مرة أخرى 🔄</button>
+  </section>
+</main>
+<div id="fx" aria-hidden="true"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var COL = {r:'#FF5A5F', b:'#2F8CFF', g:'#2EC27E', y:'#FFC61A'};
+  function $(id) { return document.getElementById(id); }
+  function R(s, n) { return new Array(n + 1).join(s); }
+  function grp(h) { return '<span class="grp">' + h + '</span>'; }
+  // Shapes: c circle, s square, t triangle, k star
+  function sh(t, c, s) {
+    s = s || 56;
+    var p;
+    if (t === 'c') p = '<circle cx="30" cy="30" r="26"/>';
+    else if (t === 's') p = '<rect x="6" y="6" width="48" height="48" rx="6"/>';
+    else if (t === 't') p = '<polygon points="30,5 56,54 4,54"/>';
+    else p = '<polygon points="30,3 38,22 58,23 43,36 48,56 30,45 12,56 17,36 2,23 22,22"/>';
+    return '<svg viewBox="0 0 60 60" width="' + s + '" height="' + s + '" fill="' + COL[c] + '" aria-hidden="true">' + p + '</svg>';
+  }
+  function bt(c) {
+    return '<svg viewBox="0 0 60 60" width="46" height="46" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="' + COL[c] + '"/><circle cx="30" cy="30" r="20" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><g fill="#fff"><circle cx="23" cy="25" r="3.5"/><circle cx="37" cy="25" r="3.5"/><circle cx="23" cy="36" r="3.5"/><circle cx="37" cy="36" r="3.5"/></g></svg>';
+  }
+  function pil() {
+    return '<svg viewBox="0 0 60 60" width="58" height="58" aria-hidden="true"><rect x="4" y="12" width="52" height="36" rx="15" fill="#FF9EC4"/><path d="M14 30h32" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
+  }
+  function plain(s) { return s.replace(/[\u064B-\u0652]/g, ''); }
+  function hl(s) {
+    return plain(s).replace(/(أكثر|أقل|يساوي|تساوي|مختلف)/g, function (m) {
+      var k = m.charAt(1) === 'ك' ? 'more' : m.charAt(1) === 'ق' ? 'less' : m.charAt(0) === 'م' ? 'diff' : 'eq';
+      return '<b class="k ' + k + '">' + m + '</b>';
+    });
+  }
+
+  // t = spoken text with full tashkeel (display text is derived by removing the marks)
+  var Q = [
+    {l:'التهيئة', t:'أَيُّ شَيْءٍ مُخْتَلِفٌ عَنِ الْبَاقِي؟', v:R('🍎',3)+'🍌🍎', o:['🍎','🍌'], a:1, h:'الْمَوْزَةُ لَيْسَتْ مِثْلَ التُّفَّاحَاتِ، لِذَلِكَ هِيَ مُخْتَلِفَةٌ.'},
+    {l:'التهيئة', t:'أَيُّ شَكْلٍ مِثْلُ هَذَا الشَّكْلِ؟', v:sh('t','g',80), o:[sh('c','g'),sh('t','g'),sh('s','r')], a:1, h:'اخْتَرِ الْمُثَلَّثَ الْأَخْضَرَ، فَهُوَ مِثْلُهُ فِي الشَّكْلِ وَاللَّوْنِ.'},
+    {l:'التصنيف حسب اللون', t:'أَيُّ ثَمَرَةٍ تَدْخُلُ السَّلَّةَ الْحَمْرَاءَ؟', v:'🧺', o:['🍎','🍌','🥒'], a:0, h:'التُّفَّاحَةُ حَمْرَاءُ، أَمَّا الْمَوْزُ فَأَصْفَرُ وَالْخِيَارُ أَخْضَرُ.'},
+    {l:'التصنيف حسب اللون', t:'أَيُّ شَيْءٍ لَوْنُهُ أَخْضَرُ؟', v:'🟩', o:['🍓','🥒','🍌'], a:1, h:'الْخِيَارُ لَوْنُهُ أَخْضَرُ مِثْلَ أَوْرَاقِ الشَّجَرِ.'},
+    {l:'التصنيف حسب الشكل', t:'أَيُّ شَكْلٍ هُوَ الْمُرَبَّعُ؟', v:'🤔', o:[sh('c','b'),sh('s','b'),sh('t','b')], a:1, h:'الْمُرَبَّعُ لَهُ أَرْبَعَةُ جَوَانِبَ وَأَرْبَعُ زَوَايَا.'},
+    {l:'التصنيف حسب الشكل', t:'كَمْ نَجْمَةً فِي الصُّورَةِ؟', v:sh('k','y',50)+sh('c','b',50)+sh('k','y',50)+sh('c','b',50)+sh('k','y',50), o:['2','3','4'], a:1, h:'عُدَّ النُّجُومَ الصَّفْرَاءَ فَقَطْ: وَاحِدَةٌ، اثْنَتَانِ، ثَلَاثٌ.'},
+    {l:'التصنيف حسب الحجم', t:'أَيْنَ النَّجْمَةُ الْكَبِيرَةُ؟', v:'🔎', o:[sh('k','y',40),sh('k','y',100)], a:1, h:'النَّجْمَةُ الْكَبِيرَةُ هِيَ الَّتِي حَجْمُهَا أَكْبَرُ.'},
+    {l:'التصنيف حسب النوع', t:'أَيُّ شَيْءٍ نَلْبَسُهُ فِي الْقَدَمِ؟', v:'🦶', o:['🍎','👟','🥕'], a:1, h:'الْحِذَاءُ نَلْبَسُهُ فِي الْقَدَمِ، أَمَّا الْجَزَرُ فَنَأْكُلُهُ.'},
+    {l:'التصنيف حسب النوع', t:'الضَّفَادِعُ وَالدِّيدَانُ حَيَوَانَاتٌ. أَيُّ شَيْءٍ نُصَنِّفُهُ مَعَهَا؟', v:'🐸🐛🐸🐛', o:['🐟','🧦','🥕'], a:0, h:'السَّمَكَةُ حَيَوَانٌ مِثْلَ الضَّفَادِعِ وَالدِّيدَانِ.'},
+    {l:'أحل المسألة', t:'عِنْدِي جَوْرَبٌ وَقُبَّعَةٌ وَقَمِيصٌ وَوِسَادَةٌ. كَمْ شَيْئًا مِنَ الْمَلَابِسِ؟', v:'🧦🎩👕'+pil(), o:['2','3','4'], a:1, h:'الْوِسَادَةُ لَيْسَتْ مِنَ الْمَلَابِسِ. عُدَّ: جَوْرَبٌ، قُبَّعَةٌ، قَمِيصٌ.'},
+    {l:'التصنيف بأكثر من خاصية', t:'أَيُّ شَكْلٍ مُرَبَّعٌ وَأَحْمَرُ؟', v:'🤔', o:[sh('c','r'),sh('s','r'),sh('s','b')], a:1, h:'نَبْحَثُ عَنْ خَاصِّيَّتَيْنِ مَعًا: الشَّكْلُ مُرَبَّعٌ وَاللَّوْنُ أَحْمَرُ.'},
+    {l:'التصنيف بأكثر من خاصية', t:'أَيُّ نَجْمَةٍ كَبِيرَةٌ وَصَفْرَاءُ؟', v:'🤔', o:[sh('k','y',40),sh('k','y',90),sh('k','b',90)], a:1, h:'نُرِيدُ نَجْمَةً كَبِيرَةً وَلَوْنُهَا أَصْفَرُ مَعًا.'},
+    {l:'التصنيف بأكثر من خاصية', t:'أَيُّ مُثَلَّثٍ صَغِيرٌ وَأَزْرَقُ؟', v:'🤔', o:[sh('t','b',90),sh('t','b',40),sh('t','g',40)], a:1, h:'نُرِيدُ مُثَلَّثًا صَغِيرًا وَلَوْنُهُ أَزْرَقُ مَعًا.'},
+    {l:'مراجعة تراكمية', t:'أَيُّ شَيْءٍ يَدْخُلُ السَّلَّةَ مَعَ التُّفَّاحَةِ؟', v:'🧺🍎', o:['🍉','🧦','👟'], a:0, h:'الْبِطِّيخَةُ فَاكِهَةٌ مِثْلَ التُّفَّاحَةِ، فَهِيَ تُصَنَّفُ مَعَهَا.'},
+    {l:'اختبار منتصف الفصل', t:'مَا لَوْنُ الشَّكْلِ الْمُخْتَلِفِ؟', v:sh('s','r',50)+sh('s','r',50)+sh('s','b',50)+sh('s','r',50), o:[sh('c','r'),sh('c','b')], a:1, h:'ثَلَاثَةُ مُرَبَّعَاتٍ حَمْرَاءُ وَوَاحِدٌ أَزْرَقُ، فَالْأَزْرَقُ هُوَ الْمُخْتَلِفُ.'},
+    {l:'يساوي', t:'أَيُّ مَجْمُوعَةٍ تُسَاوِي هَذِهِ الْمَجْمُوعَةَ؟', v:R('⭐',3), o:[R('❤️',2),R('❤️',3),R('❤️',4)], a:1, h:'يُسَاوِي يَعْنِي نَفْسَ الْعَدَدِ: ثَلَاثَةُ نُجُومٍ وَثَلَاثَةُ قُلُوبٍ.'},
+    {l:'يساوي', t:'عَدَدُ الضَّفَادِعِ يُسَاوِي عَدَدَ الدِّيدَانِ. صَحِيحٌ أَمْ خَطَأٌ؟', v:grp(R('🐸',3))+grp(R('🐛',4)), o:['✅ صَحِيحٌ','❌ خَطَأٌ'], a:1, h:'الضَّفَادِعُ ثَلَاثَةٌ وَالدِّيدَانُ أَرْبَعَةٌ، إِذَنِ الْعَدَدَانِ مُخْتَلِفَانِ.'},
+    {l:'أكثر من', t:'أَيُّ مَجْمُوعَةٍ أَكْثَرُ؟', v:grp(R('🍉',4))+grp(R('🍎',2)), o:['🍉','🍎'], a:0, h:'أَرْبَعَةٌ أَكْثَرُ مِنِ اثْنَيْنِ، فَالْبِطِّيخُ أَكْثَرُ.'},
+    {l:'أقل من', t:'أَيُّ مَجْمُوعَةٍ أَقَلُّ؟', v:grp(R('🧦',3))+grp('🎩'), o:['🧦','🎩'], a:1, h:'الْقُبَّعَةُ الْوَاحِدَةُ أَقَلُّ مِنَ الْجَوَارِبِ الثَّلَاثَةِ.'},
+    {l:'هيا بنا نلعب', t:'نَلْعَبُ بِالْأَزْرَارِ! أَيُّ لَوْنٍ مِنَ الْأَزْرَارِ أَقَلُّ؟', v:grp(R(bt('r'),4))+grp(R(bt('b'),3)), o:[bt('r'),bt('b')], a:1, h:'ثَلَاثَةٌ أَقَلُّ مِنْ أَرْبَعَةٍ، فَالْأَزْرَارُ الزَّرْقَاءُ هِيَ الْأَقَلُّ.'}
+  ];
+  var PRAISE = ['أَحْسَنْتَ! إِجَابَةٌ صَحِيحَةٌ', 'رَائِعٌ جِدًّا! أَنْتَ ذَكِيٌّ', 'مُمْتَازٌ! أَحْسَنْتَ يَا بَطَلُ', 'جَمِيلٌ جِدًّا! وَاصِلْ'];
+  var WRONG = 'لَا بَأْسَ، جَرِّبْ مَرَّةً أُخْرَى. ';
+
+  var i = 0, score = 0, stars = 0, tries = 0, muted = false, ac = null;
+
+  function say(t) {
+    if (muted) return;
+    try {
+      var s = window.speechSynthesis;
+      if (!s) return;
+      s.cancel();
+      var u = new SpeechSynthesisUtterance(t);
+      u.lang = 'ar-SA'; u.rate = 0.7; u.pitch = 1.0;
+      var v = s.getVoices().filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf('ar') === 0; });
+      if (v.length) u.voice = v[0];
+      s.speak(u);
+    } catch (e) {}
+  }
+  function tone(f, t, d, ty) {
+    try {
+      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      var o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + t;
+      o.type = ty || 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, n);
+      g.gain.exponentialRampToValueAtTime(0.25, n + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, n + d);
+      o.connect(g); g.connect(ac.destination);
+      o.start(n); o.stop(n + d + 0.05);
+    } catch (e) {}
+  }
+  function sfx(k) {
+    if (muted) return;
+    try {
+      if (k === 'ok') { [523, 659, 784].forEach(function (f, j) { tone(f, j * 0.1, 0.25); }); }
+      else if (k === 'no') { tone(330, 0, 0.25, 'triangle'); tone(262, 0.2, 0.35, 'triangle'); }
+      else { [523, 659, 784, 1047, 784, 1047, 1319].forEach(function (f, j) { tone(f, j * 0.14, 0.3); }); }
+    } catch (e) {}
+  }
+  function boom(n) {
+    var E = ['⭐', '🎉', '✨', '💛', '🎈'], h = $('fx');
+    for (var j = 0; j < n; j++) {
+      var s = document.createElement('span');
+      s.textContent = E[j % 5];
+      s.style.left = Math.random() * 100 + '%';
+      s.style.animationDelay = Math.random() * 0.4 + 's';
+      s.style.fontSize = (1.2 + Math.random() * 1.4) + 'rem';
+      h.appendChild(s);
+      (function (x) { setTimeout(function () { x.remove(); }, 2800); })(s);
+    }
+  }
+  function hud() { $('st').textContent = '⭐ ' + stars; $('sc').textContent = '🏅 ' + score; }
+  function screen(n) {
+    ['s0', 's1', 's2'].forEach(function (id, j) { $(id).hidden = (j !== n); });
+    window.scrollTo(0, 0);
+  }
+
+  function show() {
+    var q = Q[i], box = $('opts');
+    tries = 0;
+    $('lesson').textContent = q.l;
+    $('vis').innerHTML = q.v;
+    $('qt').innerHTML = hl(q.t);
+    $('hint').hidden = true;
+    $('next').hidden = true;
+    $('bar').style.width = (i / Q.length * 100) + '%';
+    $('cnt').textContent = (i + 1) + ' / ' + Q.length;
+    box.innerHTML = '';
+    q.o.forEach(function (o, j) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt' + (/[\u0600-\u06FF]/.test(o) ? ' txt' : '');
+      b.innerHTML = plain(o);
+      b.addEventListener('click', function () { pick(j, b); });
+      box.appendChild(b);
+    });
+    say(q.t);
+  }
+
+  function pick(j, b) {
+    var q = Q[i], fb = $('hint');
+    if (!$('next').hidden) return;
+    if (j === q.a) {
+      var first = tries === 0;
+      if (first) { stars++; score += 10; } else { score += 5; }
+      hud();
+      b.classList.add('good');
+      Array.prototype.forEach.call($('opts').children, function (x) { x.disabled = true; });
+      var m = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+      fb.className = 'fb good';
+      fb.textContent = '🎉 ' + plain(m);
+      fb.hidden = false;
+      $('next').textContent = i === Q.length - 1 ? 'النتيجة 🏆' : 'التالي ⬅️';
+      $('next').hidden = false;
+      sfx('ok'); boom(first ? 36 : 16); say(m);
+    } else {
+      tries++;
+      b.classList.add('bad');
+      b.disabled = true;
+      fb.className = 'fb bad';
+      fb.textContent = '💡 ' + plain(WRONG + q.h);
+      fb.hidden = false;
+      sfx('no'); say(WRONG + q.h);
+    }
+  }
+
+  function finish() {
+    var r = stars >= 18 ? 3 : stars >= 12 ? 2 : 1;
+    var msg = r === 3 ? 'مُمْتَازٌ! أَنْتَ بَطَلُ الْمُقَارَنَةِ وَالتَّصْنِيفِ' : r === 2 ? 'أَحْسَنْتَ! أَنْتَ قَرِيبٌ مِنْ أَنْ تَكُونَ بَطَلًا' : 'جَيِّدٌ! لِنَلْعَبْ مَرَّةً أُخْرَى وَسَتَنْجَحُ';
+    $('bar').style.width = '100%';
+    $('rate').textContent = R('⭐', r) + R('☆', 3 - r);
+    $('final').textContent = plain(msg) + ' — ⭐ ' + stars + ' من ' + Q.length + '، 🏅 ' + score + ' نقطة';
+    screen(2);
+    sfx('win'); boom(80); say(msg);
+  }
+
+  function start() {
+    i = 0; score = 0; stars = 0; hud();
+    screen(1); sfx('ok'); show();
+  }
+
+  $('hero').innerHTML = sh('c', 'r', 64) + sh('s', 'b', 64) + sh('t', 'g', 64) + sh('k', 'y', 64);
+  $('kw').innerHTML = hl('أكثر') + hl('أقل') + hl('يساوي') + hl('مختلف');
+  $('go').addEventListener('click', start);
+  $('replay').addEventListener('click', start);
+  $('again').addEventListener('click', function () { say(Q[i].t); });
+  $('next').addEventListener('click', function () {
+    if (i < Q.length - 1) { i++; show(); } else { finish(); }
+  });
+  $('mute').addEventListener('click', function () {
+    muted = !muted;
+    $('mute').textContent = muted ? '🔇' : '🔊';
+    $('mute').setAttribute('aria-label', muted ? 'تشغيل الصوت' : 'كتم الصوت');
+    if (muted) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  });
+  try { if (window.speechSynthesis) window.speechSynthesis.getVoices(); } catch (e) {}
+});
+</script>
+</body>
+</html>
